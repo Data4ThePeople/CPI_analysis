@@ -110,3 +110,6 @@ None.
   Tie-out 46 of 46. Biggest change in contribution, September to November:
   gasoline -0.40 pt, used cars -0.10, owners' equivalent rent +0.07, hotels
   +0.07, airline fares +0.06.
+- 2026-12-10 November social posts confirmed by Eric (X, Bluesky, LinkedIn in
+  SOCIAL.md, above the September set). Lead: health insurance down 10.2% in
+  the 12 months to November 2026. Link is the tool on Pages, not the post.
