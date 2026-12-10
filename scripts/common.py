@@ -45,7 +45,7 @@ SHORT = {
 }
 
 # The release month this analysis is about, and the history window.
-TARGET = (2026, 9)
+TARGET = (2026, 11)
 HIST_START = 2014
 
 

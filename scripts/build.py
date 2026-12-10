@@ -12,6 +12,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from datetime import date
 
@@ -145,7 +146,9 @@ def main():
                f"Which items pushed U.S. consumer prices up and down in every month from {a} to {b}, "
                "drawn as a hot air balloon that rises and falls with inflation. Built by Data 4 The People.")
 
-    hero()
+    # The hero belongs to the post; monthly updates leave it alone unless asked.
+    if "--hero" in sys.argv:
+        hero()
 
 
 def hero():

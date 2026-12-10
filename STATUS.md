@@ -99,3 +99,14 @@ None.
   change for all items, core, or any item except the 6 series that have an
   October 2025 index (gasoline, new, used and leased vehicles, and two
   others). Skip confirmed.
+- 2026-12-10 Viz updated to the November 2026 release (no post changes).
+  dist/index.html now shows November 2026; dist/over-time.html runs October
+  2016 to November 2026, with October 2025 and October 2026 left out. 120
+  months computed, all pass. November: headline 3.677% (items 3.678%), core
+  2.888% (items 2.888%); 34 items (7.7% of weight) filled from parents.
+  Post images, hero and what-if stay at September 2026: build.py redraws the
+  hero only with --hero, and tieout.py checks the post's charts against the
+  saved September snapshot (data/processed/post/contrib_2026-09.json).
+  Tie-out 46 of 46. Biggest change in contribution, September to November:
+  gasoline -0.40 pt, used cars -0.10, owners' equivalent rent +0.07, hotels
+  +0.07, airline fares +0.06.

@@ -19,7 +19,8 @@ from chain import Inputs, compute_month
 from common import PROCESSED, TARGET
 
 START = (2016, 10)                     # ten years of months, through the release month
-MISSING = {"2025-10": "BLS did not publish October 2025 indexes (federal funding lapse)."}
+MISSING = {"2025-10": "BLS did not publish October 2025 indexes (federal funding lapse).",
+           "2026-10": "No 12-month change: BLS did not publish October 2025 indexes, the base month."}
 CHECKS = {"max_gap_pts": 0.005,        # items vs published 12-month change, headline and core
           "max_filled_share": 10.0}    # percent of weight on items without their own index
 

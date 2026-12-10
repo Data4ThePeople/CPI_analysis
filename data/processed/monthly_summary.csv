@@ -119,3 +119,5 @@ month,status,published_headline,items_headline,gap_headline,published_core,items
 2026-07,pass,3.3648,3.3652,0.00037,2.4783,2.4784,0.00012,29,4.172,"2024-12 rolled to 2025-07, then 2025-12",
 2026-08,pass,3.3965,3.3965,-8e-05,2.446,2.4463,0.00035,31,4.568,"2024-12 rolled to 2025-08, then 2025-12",
 2026-09,pass,3.7377,3.738,0.00032,2.5644,2.5644,4e-05,29,4.188,"2024-12 rolled to 2025-09, then 2025-12",
+2026-10,missing,,,,,,,,,,"No 12-month change: BLS did not publish October 2025 indexes, the base month."
+2026-11,pass,3.677,3.6775,0.00049,2.8881,2.8879,-0.00018,34,7.666,"2024-12 rolled to 2025-11, then 2025-12",

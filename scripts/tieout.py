@@ -10,11 +10,17 @@ import csv
 import json
 import statistics
 import sys
+from datetime import date
 
-from common import CHARTS, PROCESSED, RAW, ROOT
+from common import CHARTS, PROCESSED, RAW, ROOT, TARGET
 from weights import build_tree
 
 checks = []
+POST_SNAPSHOT = PROCESSED / "post" / "contrib_2026-09.json"
+
+
+def mlabel(ym):
+    return date(int(ym[:4]), int(ym[5:]), 1).strftime("%B %Y")
 
 
 def check(name, ours, ref, tol):
@@ -39,15 +45,16 @@ def decode(p):
     return p
 
 
-def bls_published_rates():
+def bls_published_rates(latest=None):
     """BLS's own 12-month percent changes (one decimal) for all items and core,
-    from the API's calculations option. Cached in data/raw."""
+    from the API's calculations option. Cached in data/raw; fetched again when
+    the cache lacks the latest month."""
     path = RAW / "bls_12mo_published.json"
-    if not path.exists():
+    if not path.exists() or (latest and latest not in json.loads(path.read_text())["CUUR0000SA0"]):
         import urllib.request
         from common import API_URL, USER_AGENT, get_key
         body = json.dumps({"seriesid": ["CUUR0000SA0", "CUUR0000SA0L1E"], "startyear": "2016",
-                           "endyear": "2026", "calculations": True,
+                           "endyear": str(TARGET[0]), "calculations": True,
                            "registrationkey": get_key("BLS_API_KEY")}).encode()
         req = urllib.request.Request(API_URL, data=body, headers={"Content-type": "application/json",
                                                                   "User-Agent": USER_AGENT})
@@ -67,7 +74,7 @@ def monthly_checks(idx):
     m = json.loads((PROCESSED / "monthly.json").read_text())
     page = decode(json.loads((PROCESSED / "over-time_data.json").read_text()))
     wc = json.loads((PROCESSED / "weights_check.json").read_text())
-    blsr = bls_published_rates()
+    blsr = bls_published_rates(m["order"][-1])
     rows = []
     for t in m["order"]:
         M = m["months"][t]
@@ -94,13 +101,19 @@ def main():
     page = decode(json.loads((PROCESSED / "index_data.json").read_text()))
     items = {i["name"]: i for i in d["items"]}
     T, B = d["month"], d["base"]
+    # The post's charts and what-if are frozen at the month the post was written;
+    # they are checked against a saved copy of that month's contrib.json.
+    P = json.loads(POST_SNAPSHOT.read_text())
+    pitems = {i["name"]: i for i in P["items"]}
+    PT, PB = P["month"], P["base"]
+    blsr = bls_published_rates(T)
 
     # 1. Published aggregates straight from the raw indexes.
     check("Headline 12-month change (SA0)", d["published"]["headline"], pct(idx["CUUR0000SA0"][T], idx["CUUR0000SA0"][B]), 1e-4)
     check("Core 12-month change (SA0L1E)", d["published"]["core"], pct(idx["CUUR0000SA0L1E"][T], idx["CUUR0000SA0L1E"][B]), 1e-4)
-    # Rounded to one decimal, these must match the BLS release (3.7, 2.6).
-    check("Headline rounds to 3.7", round(d["published"]["headline"], 1), 3.7, 1e-9)
-    check("Core rounds to 2.6", round(d["published"]["core"], 1), 2.6, 1e-9)
+    # Rounded to one decimal, these must match the rates BLS itself reports.
+    check(f"Headline rounds to BLS's {blsr['CUUR0000SA0'][T]}", round(d["published"]["headline"], 1), blsr["CUUR0000SA0"][T], 1e-9)
+    check(f"Core rounds to BLS's {blsr['CUUR0000SA0L1E'][T]}", round(d["published"]["core"], 1), blsr["CUUR0000SA0L1E"][T], 1e-9)
 
     # 2. Items reconcile to the published aggregates.
     check("Headline: sum of item contributions", sum(i["contrib"] for i in d["items"]), d["published"]["headline"], 0.002)
@@ -131,7 +144,9 @@ def main():
         check(f"Page {view}: published rate", v["published"], d["published"][view], 1e-9)
         check(f"Page {view}: items add up to", v["sum"], sum(p["c"] for p in v["items"]), 1e-3)
 
-    # 6. Chart CSVs equal contrib.json.
+    # 6. The post's chart CSVs equal the post month's saved contrib.json.
+    check(f"Post snapshot {PT}: items add up to its published headline", sum(i["contrib"] for i in P["items"]), P["published"]["headline"], 0.002)
+    d, items, T, B = P, pitems, PT, PB
     def rows(name):
         with open(CHARTS / "numbers" / name) as fh:
             return list(csv.DictReader(fh))
@@ -184,7 +199,10 @@ def main():
         check(f"Chart 07: {code} last value is {T}", int(last["month"] == T), 1, 0)
         check(f"Chart 07: {code} last value", float(last["yoy_pct"]), d["whatif"][code]["yoy"], 1e-3)
 
-    # Source coverage: how much weight rests on a measured index vs a fill.
+    d = json.loads((PROCESSED / "contrib.json").read_text())
+    T = d["month"]
+
+    # Source coverage, release month: how much weight rests on a measured index vs a fill.
     filled = [i for i in d["items"] if not i["own_index"]]
     cov = {
         "items": len(d["items"]), "own_index_items": len(d["items"]) - len(filled), "filled_items": len(filled),
@@ -202,9 +220,11 @@ def main():
     check("Weight roll-forward vs printed December weights, 2015-2025: largest diff",
           max(v["max_abs_diff"] for v in wc.values()), 0, 0.0015)
     sep = next(r for r in mrows if r[0] == T)
-    check("Monthly series September 2026 equals contrib.json (headline sum)", sep[2], sum(i["contrib"] for i in d["items"]), 1e-3)   # contrib.json rounds items to 5 decimals
+    check(f"Monthly series {T} equals contrib.json (headline sum)", sep[2], sum(i["contrib"] for i in d["items"]), 1e-3)   # contrib.json rounds items to 5 decimals
 
-    lines = ["# Tie-out", "", f"Run by `scripts/tieout.py` on the October 14, 2026 pull. Release month {T}.", "",
+    lines = ["# Tie-out", "", f"Run by `scripts/tieout.py` on the {date.today():%B %-d, %Y} pull. Release month {T}. "
+             f"The post's charts and what-if are checked against the {PT} snapshot "
+             f"(`data/processed/post/{POST_SNAPSHOT.name}`).", "",
              "| Check | Ours | Reference | Tolerance | Result |", "|---|---|---|---|---|"]
     for name, o, r, t, ok in checks:
         lines.append(f"| {name} | {o:.4f} | {r:.4f} | {t:g} | {'pass' if ok else '**FAIL**'} |")
@@ -221,7 +241,7 @@ def main():
     for f in d["fills"]:
         imp = f"{f['implied_yoy']:+.1f}%" if f["implied_yoy"] is not None else "n/a (weight about 0)"
         lines.append(f"| {f['parent']} | {', '.join(f['items'])} | {f['weight']:.3f} | {f['contrib']:+.4f} | {imp} |")
-    lines += ["", "## Monthly series, October 2016 to September 2026", "",
+    lines += ["", f"## Monthly series, {mlabel(mrows[0][0])} to {mlabel(T)}", "",
               "Each month passes when: the published 12-month rate recomputed from the raw all-items and core "
               "indexes matches, rounded to one decimal, the rate BLS itself reports (API calculations); "
               "the items add up to within 0.005 points of it, for headline and for core; items without their "

@@ -15,13 +15,14 @@ POST, JSON, 50 series and 20 years per request, registered key
 (`BLS_API_KEY`, central `.env`). Fetched by `scripts/fetch.py`, cached as
 `data/raw/indexes.json`.
 
-**Version and vintage.** Pulled October 14, 2026, the day the September 2026
-CPI was released. BLS treats the not seasonally adjusted CPI-U as final when it
+**Version and vintage.** Pulled December 10, 2026, the day the November 2026
+CPI was released. The post's figures come from the October 14, 2026 pull for
+September 2026, saved as `data/processed/post/contrib_2026-09.json`. BLS treats the not seasonally adjusted CPI-U as final when it
 is issued and does not revise it, apart from rare corrections. (Seasonally
 adjusted data is revised for five years each February. It is not used here.)
 
-**Coverage.** January 2014 to September 2026, used for every month from
-October 2016 to September 2026 (the animated page). Each index is a direct BLS
+**Coverage.** January 2014 to November 2026, used for every month from
+October 2016 to November 2026 (the animated page). Each index is a direct BLS
 estimate built from sampled prices. There are two exceptions:
 - **Items without a usable index.** 25 leaves (about 2.7% of December 2024
   weight) have no BLS item code at all: the "Unsampled ..." residual items,
@@ -45,7 +46,8 @@ for the items used.
 **Missing data.** October 2025 is published as "-" for every series because
 of the federal funding lapse. For the September 2026 release nothing depends
 on it. In the monthly series, October 2025 itself has no 12-month change and
-is left out; no other month uses October 2025. BLS did not collect October
+is left out. October 2026 is left out too: its 12-month change needs October
+2025 as the base. No other month uses October 2025. BLS did not collect October
 2025 prices and resumed collection on November 14, 2025 (November 2025
 release, "Federal Government Shutdown" box), so November 2025 has more items
 without a published index than usual (8.3% of weight, the most of any month).
@@ -56,8 +58,9 @@ items, leased cars and trucks, legal services and services by other medical
 professionals: many months since 2020). Those items are filled for that month
 from their parent (see "Items without a published index").
 
-**Revisions.** None expected for not seasonally adjusted data. We pin the
-October 14, 2026 pull.
+**Revisions.** None expected for not seasonally adjusted data. The December
+10, 2026 pull matches the October 14, 2026 pull for every month through
+September 2026.
 
 **Units and rounding.** Index levels to three decimals, 1982-84=100 for most
 series (some later items use a December 1997 or later base, which does not
@@ -208,11 +211,11 @@ in the first term, their December weights rolled to the base month with the
 core index (SA0L1E); in the second, their December weights. Using BLS's
 printed core weight instead would move core totals by up to 0.0004 points.
 
-**Reconciliation.** Items sum to 3.7380% against the published 3.7377%, and
+**Reconciliation (September 2026, the post's month).** Items sum to 3.7380% against the published 3.7377%, and
 to 2.5644% against 2.5644% for core. The independent tie-out of October 14,
 2026 reproduced every item to within 0.00005 points.
 
-## Monthly series, October 2016 to September 2026 (added October 14, 2026)
+## Monthly series, October 2016 to November 2026 (added October 14, 2026)
 
 **Same method, any month.** `scripts/chain.py` computes any target month T.
 The base B is the same month a year earlier. The weights split at the January
@@ -248,7 +251,7 @@ left out of the drawing. They never add up to more than 0.0002 points.
 when the items add up to the published headline and core within 0.005 points,
 the published rate (from the raw index) rounds to the rate BLS reports,
 filled items carry 10% of weight or less, and the page draws the same totals.
-All 119 months pass. The largest gaps are 0.0013 points (headline) and 0.0008
+All 120 months pass. The largest gaps are 0.0013 points (headline) and 0.0008
 (core). The largest filled share is 8.3% (November 2025).
 
 **Weight roll-forward check (`scripts/weights_check.py`).** Each December's

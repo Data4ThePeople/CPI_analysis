@@ -3,11 +3,12 @@
 Data 4 The People. Each detailed item in the Consumer Price Index (CPI-U, U.S.
 city average, not seasonally adjusted), sized by how much it added to or took
 away from the 12-month inflation rate, month by month from October 2016 to
-September 2026.
+November 2026. October 2025 and October 2026 are left out: BLS did not publish
+October 2025 prices, so neither has a 12-month change.
 
-- Animated balloon, October 2016 to September 2026:
+- Animated balloon, October 2016 to November 2026:
   https://data4thepeople.github.io/CPI_analysis/dist/over-time.html
-- September 2026 only:
+- November 2026 only:
   https://data4thepeople.github.io/CPI_analysis/dist/index.html
 
 ## Where to look
@@ -23,8 +24,8 @@ September 2026.
 
 Each item's contribution is its weight times its price change, with the weights
 chained across BLS's January weight update so the items add up to the
-published headline and core rates. In September 2026, 29 of the 204 items
-(4.2% of the weight) had no published index of their own; their change is
+published headline and core rates. In November 2026, 34 of the 204 items
+(7.7% of the weight) had no published index of their own; their change is
 filled from their parent category. `DATASETS.md` has the details.
 
 ## Rebuild
@@ -35,11 +36,11 @@ key, `BLS_API_KEY`; `scripts/common.py` shows how it is loaded.
 ```
 cd scripts
 python fetch.py          # indexes from the BLS API, weights from bls.gov
-python contrib.py        # September 2026 contributions and the what-if
-python monthly.py        # every month, October 2016 to September 2026
+python contrib.py        # November 2026 contributions and the what-if
+python monthly.py        # every month, October 2016 to November 2026
 python weights_check.py  # weight roll-forward vs printed December weights
-python charts.py         # static charts
-python build.py          # the two HTML pages
+python charts.py         # the post's static charts (September 2026; skip on monthly updates)
+python build.py          # the two HTML pages (--hero also redraws the post's hero)
 python tieout.py         # writes TIEOUT.md
 ```
 
