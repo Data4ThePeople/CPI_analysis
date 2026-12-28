@@ -1,0 +1,11 @@
+{
+  "title": "Inflation with both items at their usual pace",
+  "caption": "What-if: health insurance at +3.55% and prescription drugs at +1.71%, all other items as published.",
+  "source": "U.S. Bureau of Labor Statistics; calculation by Data 4 The People",
+  "source_ids": [],
+  "alt": "Bar chart comparing published inflation, in gray, with a what-if, in blue, for September 2026. Headline CPI was 3.74% as published and would be 3.91% if health insurance and prescription drugs had risen at their 10-year averages. Core CPI was 2.56% as published and would be 2.78%.",
+  "width": "column",
+  "data_through": "2026-09",
+  "cadence": "monthly",
+  "method_link": "https://github.com/Data4ThePeople/CPI_analysis/blob/main/DATASETS.md"
+}

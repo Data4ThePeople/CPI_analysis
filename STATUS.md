@@ -113,3 +113,4 @@ None.
 - 2026-12-10 November social posts confirmed by Eric (X, Bluesky, LinkedIn in
   SOCIAL.md, above the September set). Lead: health insurance down 10.2% in
   the 12 months to November 2026. Link is the tool on Pages, not the post.
+- 2026-12-28 Redesign: what-is-driving-cpi moved to the new site design (8 pictures, titles, captions and alt text, 3 approved text edits). Later edits on the live page were copied into POST.md first. Pushed to Prismic as a draft in the Migration Release; Eric publishes it. New pictures are in images/v2/.

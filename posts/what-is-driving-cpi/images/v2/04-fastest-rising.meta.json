@@ -1,0 +1,11 @@
+{
+  "title": "The 15 items whose prices rose the most, September 2026",
+  "caption": "12-month price change, September 2026. Only items with their own published BLS index.",
+  "source": "U.S. Bureau of Labor Statistics",
+  "source_ids": [],
+  "alt": "Bar chart of the 15 items whose prices rose the most over the 12 months to September 2026. Fuel oil rose 74.2%, other motor fuels 60.9% and gasoline 34.2%, all energy items. Computer software and accessories rose 28.4% and airline fares 22.4%. The rest rose between 8.4% and 16.2%. Most are small shares of spending; gasoline (2.98%) and airline fares (0.88%) are the largest.",
+  "width": "column",
+  "data_through": "2026-09",
+  "cadence": "monthly",
+  "method_link": "https://github.com/Data4ThePeople/CPI_analysis/blob/main/DATASETS.md"
+}

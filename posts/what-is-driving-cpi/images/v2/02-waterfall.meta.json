@@ -1,0 +1,11 @@
+{
+  "title": "What added up to 3.7% inflation, September 2026",
+  "caption": "Each bar is the item's contribution to the 12-month change in headline CPI, in percentage points.",
+  "source": "U.S. Bureau of Labor Statistics; contributions computed by Data 4 The People",
+  "source_ids": [],
+  "alt": "Waterfall chart of what added up to 3.7% headline inflation in September 2026. Gasoline added 1.09 percentage points, owners' equivalent rent 0.82, rent of primary residence 0.21, airline fares 0.20, hospital services 0.12 and electricity 0.11. The other 194 items added 1.50 points together. Motor vehicle insurance took away 0.14 points, health insurance 0.08, phones and other information devices 0.06 and prescription drugs 0.04. The total is 3.74 points.",
+  "width": "column",
+  "data_through": "2026-09",
+  "cadence": "monthly",
+  "method_link": "https://github.com/Data4ThePeople/CPI_analysis/blob/main/DATASETS.md"
+}

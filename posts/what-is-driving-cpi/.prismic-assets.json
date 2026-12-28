@@ -1,11 +1,4 @@
 {
-  "images/what-is-driving-cpi-hero-1680x1080.png": {
-    "id": "SRqzeMCRs-TFB9Hj",
-    "width": 1680,
-    "height": 1080,
-    "url": "https://images.prismic.io/data4thepeople/SRqzeMCRs-TFB9Hj_what-is-driving-cpi-hero-1680x1080.png?auto=format,compress",
-    "stamp": "2334938:1792011170"
-  },
   "images/01-tieout.png": {
     "id": "1Ugc8BsDebPGxNKz",
     "width": 1800,
@@ -61,5 +54,68 @@
     "height": 900,
     "url": "https://images.prismic.io/data4thepeople/srRN8VVsZH-WKTCR_08-whatif.png?auto=format,compress",
     "stamp": "93175:1792055870"
+  },
+  "images/v2/01-tieout.png": {
+    "id": "lb5PZooPOv762Seq",
+    "width": 1600,
+    "height": 1350,
+    "url": "https://images.prismic.io/data4thepeople/lb5PZooPOv762Seq_01-tieout.png?auto=format,compress",
+    "stamp": "133472:1798484867"
+  },
+  "images/v2/02-waterfall.png": {
+    "id": "onYwcpZ6M7AdL2gx",
+    "width": 1600,
+    "height": 1200,
+    "url": "https://images.prismic.io/data4thepeople/onYwcpZ6M7AdL2gx_02-waterfall.png?auto=format,compress",
+    "stamp": "132741:1798484867"
+  },
+  "images/v2/03-waterfall-core.png": {
+    "id": "EmaeDC0HCHoGhoyV",
+    "width": 1600,
+    "height": 1200,
+    "url": "https://images.prismic.io/data4thepeople/EmaeDC0HCHoGhoyV_03-waterfall-core.png?auto=format,compress",
+    "stamp": "139227:1798484867"
+  },
+  "images/v2/04-fastest-rising.png": {
+    "id": "p9iMJVaqWkzi3PLd",
+    "width": 1600,
+    "height": 1650,
+    "url": "https://images.prismic.io/data4thepeople/p9iMJVaqWkzi3PLd_04-fastest-rising.png?auto=format,compress",
+    "stamp": "258795:1798484867"
+  },
+  "images/v2/05-top-adders.png": {
+    "id": "pY2Gr33iSbmChBVx",
+    "width": 1600,
+    "height": 1650,
+    "url": "https://images.prismic.io/data4thepeople/pY2Gr33iSbmChBVx_05-top-adders.png?auto=format,compress",
+    "stamp": "207842:1798484867"
+  },
+  "images/v2/06-top-subtractors.png": {
+    "id": "LXrA-rbO62Kcyi5v",
+    "width": 1600,
+    "height": 1650,
+    "url": "https://images.prismic.io/data4thepeople/LXrA-rbO62Kcyi5v_06-top-subtractors.png?auto=format,compress",
+    "stamp": "234778:1798484867"
+  },
+  "images/v2/07-health-insurance-rx-history.png": {
+    "id": "tCXEMA9_i4QM9zX5",
+    "width": 1600,
+    "height": 1100,
+    "url": "https://images.prismic.io/data4thepeople/tCXEMA9_i4QM9zX5_07-health-insurance-rx-history.png?auto=format,compress",
+    "stamp": "136142:1798484867"
+  },
+  "images/v2/08-whatif.png": {
+    "id": "I1kUb5Vf2D7RvXuL",
+    "width": 1600,
+    "height": 850,
+    "url": "https://images.prismic.io/data4thepeople/I1kUb5Vf2D7RvXuL_08-whatif.png?auto=format,compress",
+    "stamp": "57689:1798484867"
+  },
+  "images/what-is-driving-cpi-hero-1680x1080.png": {
+    "id": "YVAIveuDxqFBcCUb",
+    "width": 1680,
+    "height": 1080,
+    "url": "https://images.prismic.io/data4thepeople/YVAIveuDxqFBcCUb_what-is-driving-cpi-hero-1680x1080.png?auto=format,compress",
+    "stamp": "2334938:1792056300"
   }
 }

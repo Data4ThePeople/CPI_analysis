@@ -1,0 +1,11 @@
+{
+  "title": "Health insurance and prescription drugs, 12-month change",
+  "caption": "12-month price change. The 10-year average is the mean of the September-to-September changes from 2015-16 through 2024-25.",
+  "source": "U.S. Bureau of Labor Statistics",
+  "source_ids": [],
+  "alt": "Line chart of the 12-month change in health insurance and prescription drug prices, January 2015 to September 2026. Health insurance, in blue, swings widely, from about plus 28% to about minus 37% between 2019 and 2023, and ends at minus 9.0%. Its 10-year average is plus 3.55%. Prescription drugs, in orange, move in a narrower band and end at minus 4.5%, against a 10-year average of plus 1.71%. There is a gap at October 2025.",
+  "width": "column",
+  "data_through": "2026-09",
+  "cadence": "monthly",
+  "method_link": "https://github.com/Data4ThePeople/CPI_analysis/blob/main/DATASETS.md"
+}

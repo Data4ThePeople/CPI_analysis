@@ -1,0 +1,11 @@
+{
+  "title": "What added up to 2.6% core inflation, September 2026",
+  "caption": "Each bar is the item's contribution to the 12-month change in core CPI (less food and energy), in percentage points.",
+  "source": "U.S. Bureau of Labor Statistics; contributions computed by Data 4 The People",
+  "source_ids": [],
+  "alt": "Waterfall chart of what added up to 2.6% core inflation in September 2026. Owners' equivalent rent added 1.02 percentage points, rent of primary residence 0.27, airline fares 0.25, hospital services 0.15, hotels and motels 0.07 and dental services 0.07. The other 130 core items added 1.13 points together. Motor vehicle insurance took away 0.17 points, health insurance 0.10, phones and other information devices 0.07 and prescription drugs 0.05. The total is 2.56 points.",
+  "width": "column",
+  "data_through": "2026-09",
+  "cadence": "monthly",
+  "method_link": "https://github.com/Data4ThePeople/CPI_analysis/blob/main/DATASETS.md"
+}

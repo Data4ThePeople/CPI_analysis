@@ -1,0 +1,11 @@
+{
+  "title": "The 15 items that pulled inflation down the most",
+  "caption": "Contribution to the 12-month change in headline CPI, in percentage points.",
+  "source": "U.S. Bureau of Labor Statistics; contributions computed by Data 4 The People",
+  "source_ids": [],
+  "alt": "Bar chart of the 15 items that pulled 12-month headline inflation down the most in September 2026, led by motor vehicle insurance at minus 0.14 percentage points. Health insurance, at minus 0.08, is in blue, and prescription drugs, at minus 0.04, are in orange.",
+  "width": "column",
+  "data_through": "2026-09",
+  "cadence": "monthly",
+  "method_link": "https://github.com/Data4ThePeople/CPI_analysis/blob/main/DATASETS.md"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Our items add up to the published rate, every month",
+  "caption": "12-month change. Lines are the rates BLS publishes; dots are the sum of our item contributions. BLS did not publish October 2025.",
+  "source": "U.S. Bureau of Labor Statistics; contributions computed by Data 4 The People",
+  "source_ids": [],
+  "alt": "Two line charts, headline CPI on top and core CPI below, October 2016 to September 2026. In each, a gray line shows the 12-month inflation rate BLS publishes and blue dots show the sum of our item contributions. The dots sit on the line in every month, including the rise to a 9.1% headline peak in June 2022. There is a break at October 2025, which BLS did not publish.",
+  "width": "column",
+  "data_through": "2026-09",
+  "cadence": "monthly",
+  "method_link": "https://github.com/Data4ThePeople/CPI_analysis/blob/main/DATASETS.md"
+}
