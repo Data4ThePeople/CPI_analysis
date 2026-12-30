@@ -50,6 +50,8 @@ And the other meaning of the double entendre? This data, in our view, is largely
 
 ## How to read the balloon
 
+::: spacer 5px
+
 The CPI Hot Air Balloon is free to use. It breaks the Consumer Price Index for All Urban Consumers (CPI-U) into its 204 most detailed items and shows how much each one added to or took away from 12-month inflation, every month since October 2016. You can also [open it full screen](https://data4thepeople.github.io/CPI_analysis/dist/over-time.html).
 
 Each box in the balloon is one item in the CPI, such as gasoline, rent or airline fares. There are 204 of them, the most detailed items BLS publishes weights for. The size of a box is how much that item added to the 12-month inflation rate, in percentage points. Its color is how much the item's own price changed over those 12 months, from blue (prices fell) to red (prices rose).
@@ -80,6 +82,8 @@ Yes. In every month, for both headline and core, our 204 items add up to within 
 That gap is far smaller than the 0.1 point BLS rounds to, and every month matches the rate BLS reports at one decimal. Every check we ran, with the numbers, is in [TIEOUT.md](https://github.com/Data4ThePeople/CPI_analysis/blob/main/TIEOUT.md).
 
 ## What drove CPI in September 2026
+
+::: spacer 5px
 
 In September 2026, headline CPI was 3.7% higher than a year earlier, and core CPI was up 2.6%. The chart below starts at zero and adds the six items that pushed inflation up the most, then the other 194 items together, then the four items that pulled it down the most.
 
@@ -127,6 +131,8 @@ Outside energy, airline fares rose 22.4% and added 0.20 points. Several other fa
 
 ## Health insurance and prescription drugs
 
+::: spacer 5px
+
 Two medical items pulled inflation down in September: health insurance, down 9.0% from a year earlier, and prescription drugs, down 4.5%. Both are well below their usual pace. The chart below shows each item's 12-month change since 2015, with its 10-year average as a dashed line.
 
 #### Health insurance and prescription drugs, 12-month change
@@ -153,11 +159,15 @@ This is a simple swap, not a forecast. It shows how much these two items held do
 
 ## In conclusion…
 
+::: spacer 5px
+
 Enjoy your analysis of the hot air. We’ll update this each month when BLS releases the CPI.
 
 ::: divider
 
 ## How we built this, and its limits
+
+::: spacer 5px
 
 **Data.** The price index for each item is the CPI for All Urban Consumers (CPI-U), U.S. city average, not seasonally adjusted, from the BLS API. Each item's share of spending comes from the relative importance tables BLS publishes each December.
 
@@ -174,6 +184,8 @@ Enjoy your analysis of the hot air. We’ll update this each month when BLS rele
 **Download.** The monthly numbers for every item are free to download: [one row per month](https://raw.githubusercontent.com/Data4ThePeople/CPI_analysis/main/data/processed/monthly_summary.csv) and [one row per item and month](https://raw.githubusercontent.com/Data4ThePeople/CPI_analysis/main/data/processed/monthly_items.csv).
 
 ## Common questions
+
+::: spacer 5px
 
 ### What is driving CPI inflation right now?
 
