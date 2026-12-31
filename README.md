@@ -42,6 +42,7 @@ python weights_check.py  # weight roll-forward vs printed December weights
 python charts.py         # the post's static charts (September 2026; skip on monthly updates)
 python build.py          # the two HTML pages (--hero also redraws the post's hero)
 python tieout.py         # writes TIEOUT.md
+python post_tieout.py    # checks the post's latest-month text against the data; run before publishing
 ```
 
 Source: U.S. Bureau of Labor Statistics. Public domain.

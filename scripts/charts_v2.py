@@ -243,7 +243,7 @@ def history():
         avg = w[code]["avg10"]
         ax.plot(xs, ys, color=color, zorder=3)
         ax.plot([2015, end], [avg, avg], color=color, lw=1.6, ls=(0, (4, 3)), zorder=2)
-        for y, text, kw in ((y_last, pct(ys[-1]), BOLD), (y_avg, f"Average {pct(avg)}", {})):
+        for y, text, kw in ((y_last, pct(ys[-1]), BOLD), (y_avg, f"Average {avg:+.2f}%", {})):
             ax.annotate(text, (end, y), xytext=(8, 0), textcoords="offset points", va="center", fontsize=d4.NOTE_PT,
                         color=tcolor, annotation_clip=False, **kw)
         rows.append(("2015-09 to 2025-09", avg, f"{name}, 10-year average"))

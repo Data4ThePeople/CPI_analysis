@@ -114,3 +114,13 @@ None.
   SOCIAL.md, above the September set). Lead: health insurance down 10.2% in
   the 12 months to November 2026. Link is the tool on Pages, not the post.
 - 2026-12-28 Redesign: what-is-driving-cpi moved to the new site design (8 pictures, titles, captions and alt text, 3 approved text edits). Later edits on the live page were copied into POST.md first. Pushed to Prismic as a draft in the Migration Release; Eric publishes it. New pictures are in images/v2/.
+- 2026-12-31 Data update to the published post, 11 edits accepted by Eric. The
+  balloon has opened on November 2026 since December 10, but the "right now" FAQ
+  answers still gave September. FAQ, dataset fields and the balloon intro now
+  say November; the essay stays on September and says so. Chart 07 redrawn with
+  averages at two decimals. New scripts/post_tieout.py checks the latest-month
+  text (17 facts, 0 problems; it fails the old text). Chart tie-out 46 of 46.
+  A fresh agent read the whole page: numbers match the data. Open: November's
+  motor vehicle insurance change (-4.4%) is our estimate, because BLS has no
+  November 2025 index for it, and the FAQ does not say so yet. Wording proposed
+  to Eric; do not publish the draft before that is settled.

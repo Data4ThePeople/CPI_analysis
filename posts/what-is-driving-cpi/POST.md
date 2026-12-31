@@ -4,7 +4,7 @@ subtitle: Consumer prices rose 3.7% in the 12 months to September 2026, and gaso
 slug: what-is-driving-cpi
 date: 2026-10-15
 time: 05:30:00-04:00
-updated: 2026-12-28
+updated: 2026-12-31
 section: Data 4 Thought
 hero: images/what-is-driving-cpi-hero-1680x1080.png
 hero_alt: A hot air balloon made of data floats in a dawn sky over a small American town of houses, trees in fall color and a lit gas station on the main road. The balloon is a patchwork of red boxes, one for each item whose price rose in the 12 months to September 2026; the largest are gasoline, up 34.2%, and owners' equivalent rent, up 3.3%. Below the basket hangs a sandbag of blue boxes for items whose prices fell.
@@ -12,9 +12,9 @@ meta_title: What's driving CPI? Every item, every month since 2016
 description: See which of 204 items are driving CPI inflation, every month since 2016. In September 2026, gasoline and shelter added 60% of the 3.7% rise. Free tool.
 keywords: what is driving CPI, what is driving inflation, CPI breakdown by item, CPI contributions by component, core CPI drivers, CPI components chart, September 2026 CPI, CPI hot air balloon
 schema_type: dataset
-dataset_name: Contributions of each CPI-U item to 12-month inflation, October 2016 to September 2026
-dataset_description: How many percentage points each of the 204 most detailed items in the Consumer Price Index for All Urban Consumers (CPI-U, U.S. city average, not seasonally adjusted) added to or subtracted from 12-month headline and core inflation, every month from October 2016 to September 2026. Item contributions add up to the published BLS rates in every month.
-temporal: 2016-10/2026-09
+dataset_name: Contributions of each CPI-U item to 12-month inflation, October 2016 to November 2026
+dataset_description: How many percentage points each of the 204 most detailed items in the Consumer Price Index for All Urban Consumers (CPI-U, U.S. city average, not seasonally adjusted) added to or subtracted from 12-month headline and core inflation, every month from October 2016 to November 2026 except October 2025 and October 2026. Item contributions add up to the published BLS rates in every month.
+temporal: 2016-10/2026-11
 spatial: United States
 measured: Contribution to 12-month CPI-U change|percentage points; Contribution to 12-month core CPI change|percentage points; 12-month price change by item|percent; Relative importance (share of consumer spending)|percent
 sources: https://www.bls.gov/cpi/ | https://www.bls.gov/cpi/tables/relative-importance/
@@ -52,11 +52,11 @@ And the other meaning of the double entendre? This data, in our view, is largely
 
 ::: spacer 5px
 
-The CPI Hot Air Balloon is free to use. It breaks the Consumer Price Index for All Urban Consumers (CPI-U) into its 204 most detailed items and shows how much each one added to or took away from 12-month inflation, every month since October 2016. You can also [open it full screen](https://data4thepeople.github.io/CPI_analysis/dist/over-time.html).
+The CPI Hot Air Balloon is free to use. It breaks the Consumer Price Index for All Urban Consumers (CPI-U) into its 204 most detailed items and shows how much each one added to or took away from 12-month inflation, every month since October 2016. You can also [open it full screen](https://data4thepeople.github.io/CPI_analysis/dist/over-time.html). The balloon opens on the latest month. The analysis further down covers September 2026, the month we wrote this post about.
 
 Each box in the balloon is one item in the CPI, such as gasoline, rent or airline fares. There are 204 of them, the most detailed items BLS publishes weights for. The size of a box is how much that item added to the 12-month inflation rate, in percentage points. Its color is how much the item's own price changed over those 12 months, from blue (prices fell) to red (prices rose).
 
-Items whose prices fell hang below the basket as sandbags, sized the same way. The top of the basket sits at that month's inflation rate on the scale at the left, and the dashed green line marks the Federal Reserve's 2% inflation goal. That goal is set for a different measure, the PCE price index, so the line is a reference point, not a CPI target.
+Items that pulled the rate down hang below the basket as sandbags, sized the same way. The top of the basket sits at that month's inflation rate on the scale at the left, and the dashed green line marks the Federal Reserve's 2% inflation goal. That goal is set for a different measure, the PCE price index, so the line is a reference point, not a CPI target.
 
 How to use it:
 
@@ -92,7 +92,7 @@ In September 2026, headline CPI was 3.7% higher than a year earlier, and core CP
 ![Waterfall chart of what added up to 3.7% headline inflation in September 2026. Gasoline added 1.09 percentage points, owners' equivalent rent 0.82, rent of primary residence 0.21, airline fares 0.20, hospital services 0.12 and electricity 0.11. The other 194 items added 1.50 points together. Motor vehicle insurance took away 0.14 points, health insurance 0.08, phones and other information devices 0.06 and prescription drugs 0.04. The total is 3.74 points.](images/v2/02-waterfall.png)
 *Each bar is the item's contribution to the 12-month change in headline CPI, in percentage points. Source: BLS; contributions computed by Data 4 The People.*
 
-Gasoline added the most. Its price was 34.2% higher than a year earlier. Gasoline is about 3% of consumer spending in the CPI, but it added 1.09 of the 3.74 points, or 29% of the increase.
+Gasoline added the most. Its price was 34.2% higher than a year earlier. Gasoline was about 3% of consumer spending in the CPI a year earlier, but it added 1.09 of the 3.74 points, or 29% of the increase.
 
 Shelter came next. Owners' equivalent rent, which is BLS's estimate of what homeowners would pay to rent their own home, added 0.82 points, and rent added 0.21. Counting hotels and other lodging, shelter added 1.14 points, or 31% of the increase.
 
@@ -161,7 +161,7 @@ This is a simple swap, not a forecast. It shows how much these two items held do
 
 ::: spacer 5px
 
-Enjoy your analysis of the hot air. We’ll update this each month when BLS releases the CPI.
+Enjoy your analysis of the hot air. We’ll update the balloon each month when BLS releases the CPI.
 
 ::: divider
 
@@ -171,7 +171,7 @@ Enjoy your analysis of the hot air. We’ll update this each month when BLS rele
 
 **Data.** The price index for each item is the CPI for All Urban Consumers (CPI-U), U.S. city average, not seasonally adjusted, from the BLS API. Each item's share of spending comes from the relative importance tables BLS publishes each December.
 
-**Method.** An item's contribution is its share of spending times its price change. BLS updates the shares every January, so we split each 12-month period at that update and use the right shares on each side. That is why our items add up to the published rate. [DATASETS.md](https://github.com/Data4ThePeople/CPI_analysis/blob/main/DATASETS.md) has the full method.
+**Method.** An item's contribution is its share of spending times its price change. BLS has updated the shares every January since 2023, and every two years before that, so we split each 12-month period at the turn of the year and use the right shares on each side. That is why our items add up to the published rate. [DATASETS.md](https://github.com/Data4ThePeople/CPI_analysis/blob/main/DATASETS.md) has the full method.
 
 **Items without their own index.** Not every item has a published price index every month. In September 2026, 29 of the 204 items, 4.2% of spending, did not. For those we used the part of their parent category's change that the parent's other items do not explain. That share was highest in November 2025, at 8.3%, when BLS resumed collecting prices after the funding lapse. Price changes for these small, filled items are less reliable than for items with their own index.
 
@@ -189,19 +189,19 @@ Enjoy your analysis of the hot air. We’ll update this each month when BLS rele
 
 ### What is driving CPI inflation right now?
 
-In September 2026, gasoline and shelter did most of the work. Gasoline, up 34.2% from a year earlier, added 1.09 points of the 3.7% rise in headline CPI. Shelter, mostly rent and owners' equivalent rent, added 1.14 points. Together they account for 60% of the increase.
+In November 2026, shelter and gasoline did most of the work. Shelter, mostly rent and owners' equivalent rent, added 1.30 points of the 3.7% rise in headline CPI. Gasoline, up 22.2% from a year earlier, added 0.69 points. Together they account for 54% of the increase.
 
 ### What is driving core CPI?
 
-Shelter. In September 2026, shelter added 1.43 of the 2.56 points in core CPI, or 56%. Owners' equivalent rent alone added 1.02 points. Airline fares added 0.25 and hospital services 0.15.
+Shelter. In November 2026, shelter added 1.63 of the 2.89 points in core CPI, or 56%. Owners' equivalent rent alone added 1.11 points. Airline fares added 0.33 and hospital services 0.15.
 
 ### What is pulling CPI down?
 
-In September 2026, motor vehicle insurance (down 5.0%), health insurance (down 9.0%), phones and similar devices (down 12.7%) and prescription drugs (down 4.5%) pulled headline CPI down the most, by 0.14, 0.08, 0.06 and 0.04 points. In all, 55 items with falling prices took 0.51 points off.
+In November 2026, used cars and trucks (down 4.9%), motor vehicle insurance (down 4.4%), health insurance (down 10.2%) and phones and similar devices (down 11.5%) pulled headline CPI down the most, by 0.13, 0.12, 0.09 and 0.05 points. In all, 39 items pulled the rate down, by 0.53 points.
 
 ### How much does gasoline add to CPI?
 
-In September 2026, gasoline added 1.09 percentage points to the 3.7% rise in headline CPI, or 29% of it. Gasoline is about 3% of consumer spending in the CPI, but its price was 34.2% higher than a year earlier.
+In November 2026, gasoline added 0.69 percentage points to the 3.7% rise in headline CPI, or 19% of it. Gasoline was about 3% of consumer spending in the CPI a year earlier, but its price rose 22.2%.
 
 ### What does an item's contribution to CPI mean?
 
@@ -209,7 +209,7 @@ It is how many percentage points of the 12-month change in the CPI come from tha
 
 ### What is the difference between headline and core CPI?
 
-Headline CPI covers all items. Core CPI leaves out food and energy. In September 2026, headline CPI was up 3.7% and core was up 2.6%.
+Headline CPI covers all items. Core CPI leaves out food and energy. In November 2026, headline CPI was up 3.7% and core was up 2.9%.
 
 ### Why is there no October 2025?
 
@@ -217,4 +217,4 @@ BLS did not collect prices or publish a CPI for October 2025 during the federal 
 
 ### How often is the CPI Hot Air Balloon updated?
 
-Each month, when BLS releases the CPI.
+Each month, when BLS releases the CPI. October 2026 was skipped because it has no 12-month change.
